@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover"/>
+<meta name="theme-color" content="#007A4D"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<title>My Heritage Guide SA</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;}
+html,body{font-family:'Inter',sans-serif;background:#EDE8DE;height:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;}
+input,button,textarea{font-family:'Inter',sans-serif;font-size:16px;border:none;outline:none;}
+button{cursor:pointer;}
+a{-webkit-tap-highlight-color:transparent;}
+
+/* ── STRIPE ── */
+.stripe{height:6px;display:flex;}
+.s1{flex:1;background:#DE3831;}.s2{flex:1;background:#FFB81C;}.s3{flex:2;background:#007A4D;}.s4{flex:1;background:#FFB81C;}.s5{flex:1;background:#002395;}
+
+/* ── CONSENT ── */
+.consent-wrap{width:100%;max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;background:#EDE8DE;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.c-hero{background:#fff;padding:28px 20px 24px;border-bottom:1px solid #E0D8CC;text-align:center;}
+.c-badge{display:inline-flex;align-items:center;gap:6px;background:#EDF7F2;border:1px solid #B0D8C6;border-radius:20px;padding:6px 14px;font-size:12px;color:#005C38;font-weight:700;margin-bottom:16px;}
+.c-title{font-size:22px;font-weight:800;color:#1A1A1A;line-height:1.25;margin-bottom:8px;letter-spacing:-0.4px;}
+.c-title em{color:#007A4D;font-style:normal;}
+.c-sub{font-size:14px;color:#666;line-height:1.7;max-width:320px;margin:0 auto;}
+.c-inst{background:#fff;margin:14px 16px;border-radius:16px;border:1px solid #E0D8CC;padding:16px;}
+.c-inst-top{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.c-inst-ico{width:46px;height:46px;background:#EDF7F2;border:1px solid #B8D8C8;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.c-inst-lbl{font-size:10px;color:#AAA;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px;}
+.c-inst-name{font-size:14px;font-weight:800;color:#1A1A1A;}
+.c-inst-body{font-size:13px;color:#555;line-height:1.75;border-top:1px solid #E8E0D4;padding-top:12px;}
+.c-proto{display:flex;align-items:flex-start;gap:8px;background:#FFF8E8;border:1px solid #EDD870;border-radius:10px;padding:10px 12px;font-size:12px;color:#7A5500;margin-top:12px;line-height:1.65;}
+.c-fdiv{display:flex;height:3px;margin:16px 0 14px;}
+.cfd1{flex:2;background:#DE3831;}.cfd2{flex:1;background:#FFB81C;}.cfd3{flex:2;background:#007A4D;}
+.c-cards{padding:0 16px;display:flex;flex-direction:column;gap:10px;}
+.c-card{background:#fff;border:1px solid #E0D8CC;border-radius:16px;padding:16px;}
+.c-card-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.c-card-ico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.c-card-title{font-size:14px;font-weight:800;color:#1A1A1A;}
+.c-card-body{font-size:13px;color:#555;line-height:1.75;}
+.c-card-body li{margin-left:17px;margin-bottom:4px;}
+.c-time{margin-top:10px;padding:9px 12px;background:#F5F0E8;border-radius:10px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#555;}
+.age-wrap{padding:16px 16px 0;}
+.age-label{font-size:13px;font-weight:700;color:#555;margin-bottom:10px;}
+.age-row{display:flex;gap:10px;}
+.age-btn{flex:1;padding:14px;border-radius:12px;border:1.5px solid #D0C8BC;background:#fff;font-size:14px;font-weight:700;color:#888;min-height:52px;cursor:pointer;}
+.age-btn.on{background:#007A4D;border-color:#007A4D;color:#fff;}
+.age-warn{display:none;margin-top:10px;padding:10px 14px;background:#FFF0F0;border:1px solid #F0C0C0;border-radius:10px;font-size:12px;color:#C0392B;font-weight:600;}
+.c-consent{background:#fff;border:1.5px solid #B8D8C8;border-radius:16px;padding:18px;margin:14px 16px 0;}
+.c-consent-title{font-size:14px;font-weight:800;color:#1A1A1A;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.c-check{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px;}
+.c-check:last-child{margin-bottom:0;}
+.c-check input[type=checkbox]{width:22px;height:22px;accent-color:#007A4D;flex-shrink:0;margin-top:1px;cursor:pointer;}
+.c-check-lbl{font-size:13px;color:#444;line-height:1.7;}
+.cta-wrap{padding:18px 16px 36px;}
+.c-start{width:100%;background:#007A4D;color:#fff;border:none;border-radius:16px;padding:17px;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;cursor:pointer;}
+.c-start:disabled{opacity:0.35;cursor:not-allowed;}
+.c-decline{width:100%;background:none;border:none;color:#AAA;font-size:13px;font-weight:600;margin-top:14px;padding:10px;min-height:44px;cursor:pointer;}
+.c-footer{background:#F5F0E8;border-top:1px solid #E0D8CC;padding:18px;text-align:center;font-size:12px;color:#888;line-height:1.8;}
+.c-footer a{color:#007A4D;font-weight:600;text-decoration:none;}
+
+/* ── WITHDRAWN ── */
+.withdrawn-wrap{display:none;max-width:480px;margin:0 auto;min-height:100vh;background:#EDE8DE;}
+
+/* ── APP ── */
+#app-screen{height:100vh;height:100dvh;overflow:hidden;visibility:hidden;position:fixed;top:0;left:0;width:100%;}
+.shell{width:100%;max-width:480px;margin:0 auto;height:100vh;height:100dvh;background:#EDE8DE;display:flex;flex-direction:column;overflow:hidden;}
+.app-stripe{height:5px;display:flex;flex-shrink:0;}
+.app-stripe .s1{flex:1;background:#DE3831;}.app-stripe .s2{flex:1;background:#FFB81C;}.app-stripe .s3{flex:2;background:#007A4D;}.app-stripe .s4{flex:1;background:#FFB81C;}.app-stripe .s5{flex:1;background:#002395;}
+.body{flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden;}
+.page{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;scrollbar-width:none;padding-bottom:80px;}
+.page::-webkit-scrollbar{display:none;}
+.dpage{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;scrollbar-width:none;background:#EDE8DE;padding-bottom:90px;}
+.dpage::-webkit-scrollbar{display:none;}
+.bnav{display:flex;background:#fff;border-top:1.5px solid #E0D8CC;flex-shrink:0;padding-bottom:env(safe-area-inset-bottom,0px);}
+.nb{flex:1;padding:9px 0 7px;border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;color:#C8C0B8;min-height:52px;cursor:pointer;}
+.nb.on{color:#007A4D;}
+.nb i{font-size:20px;}
+.nb span{font-size:8px;font-weight:800;letter-spacing:0.4px;text-transform:uppercase;}
+.nbdot{width:4px;height:4px;border-radius:50%;background:#007A4D;opacity:0;}
+.nb.on .nbdot{opacity:1;}
+.tap{-webkit-tap-highlight-color:transparent;user-select:none;}
+.tap:active{opacity:0.72;}
+.hscroll{display:flex;gap:11px;padding:0 16px 4px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.hscroll::-webkit-scrollbar{display:none;}
+.chips{display:flex;gap:7px;padding:0 16px 11px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;align-items:center;}
+.chips::-webkit-scrollbar{display:none;}
+.chip{flex:0 0 auto;padding:7px 13px;border-radius:22px;font-size:13px;font-weight:600;border:1.5px solid #D8D0C4;background:#fff;color:#888;white-space:nowrap;min-height:40px;display:flex;align-items:center;cursor:pointer;}
+.chip.on{background:#007A4D;border-color:#007A4D;color:#fff;}
+.sortrow{display:flex;gap:7px;padding:0 16px 11px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;align-items:center;}
+.sortrow::-webkit-scrollbar{display:none;}
+.sortbtn{flex:0 0 auto;padding:6px 13px;border-radius:22px;font-size:12px;font-weight:700;border:1.5px solid #D8D0C4;background:#fff;color:#888;min-height:40px;cursor:pointer;}
+.sortbtn.on{background:#1A1A1A;border-color:#1A1A1A;color:#fff;}
+.fc{flex:0 0 158px;background:#fff;border:1px solid #E0D8CC;border-radius:15px;overflow:hidden;cursor:pointer;}
+.fc:active{opacity:0.78;}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 16px;}
+.pc{background:#fff;border:1px solid #E0D8CC;border-radius:15px;overflow:hidden;cursor:pointer;}
+.pc:active{opacity:0.78;}
+.sr{background:#fff;border:1px solid #E0D8CC;border-radius:15px;overflow:hidden;display:flex;cursor:pointer;}
+.sr:active{border-color:#007A4D;opacity:0.85;}
+.shdr{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #E0D8CC;padding:13px 16px;display:flex;align-items:center;gap:11px;}
+.search-wrap{position:relative;}
+.sinput{width:100%;background:#fff;border:1.5px solid #D0C8BC;border-radius:13px;padding:12px 14px 12px 40px;font-size:16px;color:#1A1A1A;}
+.sinput:focus{border-color:#007A4D;}
+.sico{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#C0B8B0;font-size:17px;pointer-events:none;}
+.sec-hdr{display:flex;justify-content:space-between;align-items:center;padding:15px 16px 10px;}
+.sec-t{font-size:15px;font-weight:800;color:#1A1A1A;}
+.sec-a{font-size:13px;color:#007A4D;font-weight:700;background:none;border:none;padding:6px;min-height:44px;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<!-- CONSENT -->
+<div id="consent-screen">
+<div class="consent-wrap">
+  <div class="stripe"><div class="s1"></div><div class="s2"></div><div class="s3"></div><div class="s4"></div><div class="s5"></div></div>
+  <div class="c-hero">
+    <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:18px;">
+      <svg width="120" height="120" viewBox="0 0 200 200" style="margin-bottom:13px;">
+        <defs><clipPath id="cch"><circle cx="100" cy="100" r="86"/></clipPath></defs>
+        <circle cx="100" cy="100" r="100" fill="#FFB81C"/>
+        <circle cx="100" cy="100" r="94" fill="#fff"/>
+        <circle cx="100" cy="100" r="86" fill="#007A4D"/>
+        <rect x="14" y="14" width="172" height="34" fill="#DE3831" clip-path="url(#cch)"/>
+        <rect x="14" y="152" width="172" height="34" fill="#002395" clip-path="url(#cch)"/>
+        <rect x="14" y="46" width="172" height="8" fill="#fff" clip-path="url(#cch)"/>
+        <rect x="14" y="146" width="172" height="8" fill="#fff" clip-path="url(#cch)"/>
+        <polygon points="14,14 76,100 14,186" fill="#1A1A1A" clip-path="url(#cch)"/>
+        <polygon points="14,14 84,100 14,186 22,186 88,100 22,14" fill="#FFB81C" clip-path="url(#cch)"/>
+        <polygon points="22,14 88,100 22,186 30,186 94,100 30,14" fill="#fff" clip-path="url(#cch)"/>
+        <polygon points="30,14 94,100 30,186 38,186 100,100 38,14" fill="#007A4D" clip-path="url(#cch)"/>
+        <polygon points="100,28 96,97 104,97" fill="#DE3831"/>
+        <polygon points="100,172 96,103 104,103" fill="#222"/>
+        <polygon points="172,100 103,96 103,104" fill="#fff"/>
+        <polygon points="28,100 97,96 97,104" fill="#fff"/>
+        <circle cx="100" cy="100" r="9" fill="#FFB81C"/>
+        <circle cx="100" cy="100" r="5.5" fill="#1A1A1A"/>
+        <circle cx="100" cy="100" r="2.5" fill="#FFB81C"/>
+        <rect x="99" y="6" width="3" height="9" rx="1" fill="#FFB81C"/>
+        <rect x="6" y="99" width="9" height="3" rx="1" fill="#FFB81C"/>
+        <rect x="185" y="99" width="9" height="3" rx="1" fill="#FFB81C"/>
+        <text x="100" y="22" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="#FFB81C">N</text>
+      </svg>
+      <div style="font-size:23px;font-weight:800;color:#1A1A1A;letter-spacing:-0.3px;">My Heritage <span style="color:#007A4D;">Guide SA</span></div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+        <span style="font-size:11px;font-weight:800;color:#DE3831;letter-spacing:2px;">DISCOVER</span>
+        <span style="color:#CCC;">·</span>
+        <span style="font-size:11px;font-weight:800;color:#007A4D;letter-spacing:2px;">EXPLORE</span>
+        <span style="color:#CCC;">·</span>
+        <span style="font-size:11px;font-weight:800;color:#002395;letter-spacing:2px;">CONNECT</span>
+      </div>
+    </div>
+    <div class="c-badge">🎓 Research Study Participation</div>
+    <div class="c-title">Welcome, and <em>thank you</em><br/>for joining this study</div>
+    <p class="c-sub">Before you begin, please read the information below and confirm your consent.</p>
+  </div>
+
+  <div class="c-inst">
+    <div class="c-inst-top">
+      <div class="c-inst-ico">🏛️</div>
+      <div>
+        <div class="c-inst-lbl">Master's Dissertation · Africa Nazarene University</div>
+        <div class="c-inst-name">Researcher: Lovely Timana</div>
+      </div>
+    </div>
+    <div class="c-inst-body">
+      You are invited to evaluate <strong>My Heritage SA Guide</strong>, a prototype mobile application designed to help users discover South Africa's rich cultural, historical, and natural heritage across all nine provinces. The app provides information on heritage sites, provincial languages, and travel safety guidance in one convenient platform.<br/><br/>
+      This study forms part of a Master's dissertation at Africa Nazarene University by Lovely Timana. Participation is entirely voluntary and will take approximately <strong>10–15 minutes</strong>. Your responses are anonymous and used solely for academic research.
+      <div class="c-proto"><span style="font-size:17px;flex-shrink:0;">⚠️</span><span><strong>Please note:</strong> This is a prototype developed exclusively for academic research. It is not a final product and not intended for commercial use.</span></div>
+    </div>
+  </div>
+
+  <div class="c-fdiv"><div class="cfd1"></div><div class="cfd2"></div><div class="cfd3"></div></div>
+
+  <div class="c-cards">
+    <div class="c-card">
+      <div class="c-card-head"><div class="c-card-ico" style="background:#EDF7F2;">🔍</div><div class="c-card-title">What's involved</div></div>
+      <div class="c-card-body"><ul><li>Explore the app on your device</li><li>Browse heritage sites across all 9 provinces</li><li>View maps, safety tips and language information</li><li>Complete a short evaluation survey afterwards</li></ul><div class="c-time"><span style="font-size:17px;">⏱</span>Estimated time: <span style="color:#007A4D;font-weight:800;">10–15 minutes</span></div></div>
+    </div>
+    <div class="c-card">
+      <div class="c-card-head"><div class="c-card-ico" style="background:#EEF2FF;">🔒</div><div class="c-card-title">Privacy &amp; data</div></div>
+      <div class="c-card-body"><ul><li>No personal identifying information is collected</li><li>Your responses are anonymous and confidential</li><li>Data is used solely for academic research</li><li>You may withdraw at any time without consequence</li></ul></div>
+    </div>
+  </div>
+
+  <div class="age-wrap">
+    <div class="age-label">Are you 18 years of age or older?</div>
+    <div class="age-row">
+      <button class="age-btn" id="age-yes" onclick="setAge(true)">✓ Yes, I am 18+</button>
+      <button class="age-btn" id="age-no" onclick="setAge(false)">✗ No, under 18</button>
+    </div>
+    <div class="age-warn" id="age-warn">⚠️ You must be 18 or older to participate.</div>
+  </div>
+
+  <div class="c-consent">
+    <div class="c-consent-title"><span style="font-size:20px;">✅</span>Please confirm your consent</div>
+    <label class="c-check"><input type="checkbox" id="c1" onchange="chk()"/><span class="c-check-lbl">I have read and understood the study information and agree to participate voluntarily.</span></label>
+    <label class="c-check"><input type="checkbox" id="c2" onchange="chk()"/><span class="c-check-lbl">I understand my participation is anonymous and I may withdraw at any time without penalty.</span></label>
+    <label class="c-check"><input type="checkbox" id="c3" onchange="chk()"/><span class="c-check-lbl">I understand this is a research prototype and not a commercial product.</span></label>
+  </div>
+
+  <div class="cta-wrap">
+    <button class="c-start" id="start-btn" disabled onclick="startStudy()"><span style="font-size:20px;">🇿🇦</span>Explore the Prototype — My Heritage SA Guide</button>
+    <button class="c-decline" onclick="declineStudy()">I do not wish to participate</button>
+  </div>
+
+  <div class="c-footer">
+    <strong style="color:#555;">Questions? Contact the researcher:</strong><br/><br/>
+    <a href="mailto:ltimana62925@anu.ac.ke">📧 ltimana62925@anu.ac.ke</a><br/><br/>
+    <a href="https://wa.me/270788019981" target="_blank" style="color:#25D366;font-weight:700;">💬 WhatsApp: +27 078 801 9981</a><br/><br/>
+    <span style="color:#AAA;font-size:11px;">📍 Based in South Africa</span>
+  </div>
+</div>
+</div>
+
+<!-- WITHDRAWN -->
+<div class="withdrawn-wrap" id="withdrawn-screen">
+  <div class="stripe"><div class="s1"></div><div class="s2"></div><div class="s3"></div><div class="s4"></div><div class="s5"></div></div>
+  <div style="text-align:center;padding:60px 28px;">
+    <div style="font-size:52px;margin-bottom:16px;">🙏</div>
+    <h2 style="font-size:21px;font-weight:800;color:#1A1A1A;margin-bottom:10px;">Thank you</h2>
+    <p style="font-size:13px;color:#666;line-height:1.75;margin-bottom:18px;">You have chosen not to participate. Your decision is respected. You may close this page.</p>
+    <a href="mailto:ltimana62925@anu.ac.ke" style="color:#007A4D;font-weight:600;font-size:13px;">ltimana62925@anu.ac.ke</a>
+  </div>
+</div>
+
+<!-- APP MOUNT POINT -->
+<div id="app-screen"></div>
+
+<!-- CONSENT LOGIC -->
+<script>
+var ageOk=false;
+function setAge(v){
+  ageOk=v;
+  document.getElementById('age-yes').className='age-btn'+(v?' on':'');
+  document.getElementById('age-no').className='age-btn'+(!v?' on':'');
+  document.getElementById('age-warn').style.display=v?'none':'block';
+  chk();
+}
+function chk(){
+  var ok=ageOk
+    &&document.getElementById('c1').checked
+    &&document.getElementById('c2').checked
+    &&document.getElementById('c3').checked;
+  document.getElementById('start-btn').disabled=!ok;
+}
+function declineStudy(){
+  document.getElementById('consent-screen').style.display='none';
+  document.getElementById('withdrawn-screen').style.display='block';
+}
+function startStudy(){
+  window.location.href='app.html';
+}
+</script>
+
+<!-- REACT APP -->
+<script type="text/babel" data-presets="react">
+const {useState,useRef}=React;
+
+const PCOLS={"Gauteng":"#D4A017","Western Cape":"#1A3A7C","KwaZulu-Natal":"#007A4D","Eastern Cape":"#C0392B","Limpopo":"#6B3FA0","Mpumalanga":"#C17817","North West":"#007A4D","Free State":"#C0392B","Northern Cape":"#1A3A7C"};
+const PEMO={"Gauteng":"🌆","Western Cape":"🌊","KwaZulu-Natal":"🦛","Eastern Cape":"🐘","Limpopo":"👑","Mpumalanga":"🏔️","North West":"🦁","Free State":"🌄","Northern Cape":"💎"};
+const PROVINCES=["Gauteng","Western Cape","KwaZulu-Natal","Eastern Cape","Limpopo","Mpumalanga","North West","Free State","Northern Cape"];
+
+const SITES=[
+  {id:1,name:"Cradle of Humankind",province:"Gauteng",category:"Historical",image:"🦴",lat:-26.0235,lng:27.7458,desc:"A World Heritage Site containing some of the world's most important fossils, including Mrs Ples and Little Foot at Sterkfontein Caves.",safety:"Wear comfortable shoes. Book Sterkfontein Caves in advance.",lang:"Sotho dominant. 'Dumela' is a warm greeting.",rating:4.6,bestTime:"Apr–Sep",duration:"Half day",reviews:[{user:"Sarah K",text:"The Maropeng visitor centre is brilliant!",stars:5},{user:"Pieter B",text:"Fascinating insight into human origins.",stars:4}]},
+  {id:2,name:"Apartheid Museum",province:"Gauteng",category:"Historical",image:"🏛️",lat:-26.239,lng:27.9955,desc:"Internationally acclaimed museum documenting the rise and fall of apartheid — one of the most powerful human rights museums in the world.",safety:"Safe and central in Johannesburg. Allow at least 3 hours.",lang:"All 11 official languages represented inside.",rating:4.9,bestTime:"Year-round",duration:"3–4 hours",reviews:[{user:"Mpho T",text:"One of the most important museums I've ever visited.",stars:5},{user:"Claire B",text:"Deeply educational. Masterfully curated.",stars:5}]},
+  {id:3,name:"Soweto",province:"Gauteng",category:"Cultural",image:"🏙️",lat:-26.2677,lng:27.8585,desc:"South Africa's most famous township and home to Vilakazi Street — the only street to have housed two Nobel Peace Prize winners.",safety:"Join an organised tour for the best and safest experience.",lang:"Zulu, Sotho and Tswana widely spoken.",rating:4.7,bestTime:"Year-round",duration:"Full day",reviews:[{user:"Bongani M",text:"Soweto is alive with energy and history.",stars:5},{user:"James W",text:"Vilakazi Street is iconic.",stars:4}]},
+  {id:4,name:"Constitution Hill",province:"Gauteng",category:"Historical",image:"⚖️",lat:-26.1887,lng:28.0447,desc:"A living museum built on Johannesburg's most notorious prison, where both Gandhi and Mandela were once held.",safety:"Centrally located in Braamfontein. Guided tours recommended.",lang:"English and Zulu dominant in Joburg's inner city.",rating:4.5,bestTime:"Year-round",duration:"2–3 hours",reviews:[{user:"Annah M",text:"The Women's Jail section is particularly moving.",stars:5},{user:"Chris L",text:"The Constitutional Court architecture is stunning.",stars:4}]},
+  {id:5,name:"Robben Island",province:"Western Cape",category:"Historical",image:"🏝️",lat:-33.8059,lng:18.3662,desc:"Former prison island where Nelson Mandela was held for 18 years. Now a UNESCO World Heritage Site.",safety:"Boat tours weather-dependent. Book well ahead.",lang:"Afrikaans & Xhosa dominant. 'Sawubona' widely understood.",rating:4.8,bestTime:"Oct–Apr",duration:"Full day",reviews:[{user:"Thandi M",text:"Tours by former prisoners are unforgettable.",stars:5},{user:"Johan V",text:"A must-visit. Book well in advance.",stars:5}]},
+  {id:6,name:"Bo-Kaap",province:"Western Cape",category:"Cultural",image:"🏘️",lat:-33.9249,lng:18.4135,desc:"Vibrant neighbourhood known for brightly coloured houses, Cape Malay culture, cuisine and mosques.",safety:"Generally safe during the day. Join a guided food tour.",lang:"Afrikaans originated here. 'Baie dankie' means thank you.",rating:4.4,bestTime:"Year-round",duration:"2–3 hours",reviews:[{user:"Ayesha A",text:"The colours are magical at golden hour.",stars:5},{user:"Mark T",text:"Fascinating Cape Malay history.",stars:4}]},
+  {id:7,name:"Table Mountain",province:"Western Cape",category:"Natural",image:"🏞️",lat:-33.9628,lng:18.4098,desc:"Iconic flat-topped mountain overlooking Cape Town. One of the New Seven Wonders of Nature.",safety:"Weather changes rapidly. Check forecasts before hiking.",lang:"Afrikaans, Xhosa and English all common in Cape Town.",rating:4.9,bestTime:"Nov–Mar",duration:"Half day",reviews:[{user:"Yusuf A",text:"Take the cable car at sunset for views you'll never forget.",stars:5},{user:"Petra H",text:"Hike Platteklip Gorge — worth every step.",stars:5}]},
+  {id:8,name:"Kirstenbosch",province:"Western Cape",category:"Natural",image:"🌺",lat:-33.9876,lng:18.4323,desc:"One of the great botanic gardens of the world on Table Mountain's eastern slopes. Over 7,000 plant species.",safety:"Very safe and family-friendly. Bring a picnic blanket.",lang:"Afrikaans and English widely spoken.",rating:4.7,bestTime:"Sep–Apr",duration:"2–4 hours",reviews:[{user:"Helen V",text:"The summer sunset concerts are magical.",stars:5},{user:"Siphamandla D",text:"Gorgeous fynbos and birdlife.",stars:4}]},
+  {id:9,name:"Cape Point",province:"Western Cape",category:"Natural",image:"⛰️",lat:-34.3568,lng:18.4966,desc:"The dramatic southwestern tip of Africa where two oceans meet. Ancient lighthouse and breathtaking cliff-top views.",safety:"Stay in your vehicle near baboons. Cliff paths can be slippery.",lang:"Afrikaans widely spoken in the southern Peninsula.",rating:4.8,bestTime:"Oct–Apr",duration:"Half day",reviews:[{user:"Dirk S",text:"The funicular to the lighthouse is worth it.",stars:5},{user:"Naledi P",text:"Seeing the oceans meet is genuinely awe-inspiring.",stars:4}]},
+  {id:10,name:"District Six Museum",province:"Western Cape",category:"Historical",image:"🗺️",lat:-33.929,lng:18.4211,desc:"A powerful community museum dedicated to the memory of District Six, demolished under apartheid, displacing 60,000 people.",safety:"Safe and centrally located. Very walkable from the city centre.",lang:"English, Afrikaans and Xhosa all commonly spoken.",rating:4.8,bestTime:"Year-round",duration:"2 hours",reviews:[{user:"Faieza A",text:"One of the most emotionally profound museums in SA.",stars:5},{user:"Graham H",text:"The floor map is extraordinary.",stars:5}]},
+  {id:11,name:"iSimangaliso Wetland Park",province:"KwaZulu-Natal",category:"Natural",image:"🦛",lat:-28.0333,lng:32.5333,desc:"South Africa's first World Heritage Site — hippos, crocodiles, leatherback turtles and whale sharks.",safety:"Do not approach wildlife. Follow ranger instructions at all times.",lang:"Zulu is dominant. 'Sawubona' means 'I see you'.",rating:4.9,bestTime:"May–Nov",duration:"2+ days",reviews:[{user:"Lungelo D",text:"Saw hippos, crocodiles and a whale shark in one day!",stars:5},{user:"Emma R",text:"Go at sunrise for magical light.",stars:5}]},
+  {id:12,name:"Isandlwana Battlefield",province:"KwaZulu-Natal",category:"Historical",image:"⚔️",lat:-28.3619,lng:30.6526,desc:"Site of the most significant British defeat during the Anglo-Zulu War of 1879. White cairns mark where soldiers fell.",safety:"Remote location. Go with a licensed guide.",lang:"Zulu is the language of the land.",rating:4.6,bestTime:"Apr–Sep",duration:"Half day",reviews:[{user:"Graham S",text:"The guides bring the battle to life vividly.",stars:5},{user:"Zodwa N",text:"An important site for Zulu heritage.",stars:4}]},
+  {id:13,name:"Valley of a Thousand Hills",province:"KwaZulu-Natal",category:"Cultural",image:"🌿",lat:-29.75,lng:30.75,desc:"Dramatic valleys north of Durban, home to traditional Zulu communities offering authentic cultural experiences.",safety:"Stick to official cultural tours.",lang:"Zulu is the language of the valley.",rating:4.4,bestTime:"Year-round",duration:"Full day",reviews:[{user:"Phindile Z",text:"The Zulu cultural experiences are authentic and warm.",stars:5},{user:"Neil F",text:"One of SA's most scenic drives.",stars:4}]},
+  {id:14,name:"Owl House, Nieu-Bethesda",province:"Eastern Cape",category:"Cultural",image:"🦉",lat:-31.8667,lng:24.5667,desc:"A remote Karoo village famous for Helen Martins' eccentric Owl House, filled with ground glass and cement sculptures.",safety:"Very peaceful. No ATM in the village — bring cash.",lang:"Afrikaans is dominant in the Karoo.",rating:4.5,bestTime:"Mar–Sep",duration:"Half day",reviews:[{user:"Petra V",text:"Helen Martins was a true genius. Utterly unique.",stars:5},{user:"Andile K",text:"The Karoo skies at night are extraordinary.",stars:5}]},
+  {id:15,name:"Addo Elephant National Park",province:"Eastern Cape",category:"Natural",image:"🐘",lat:-33.45,lng:25.75,desc:"Home to over 600 elephants — one of the densest concentrations on Earth. Also hosts the Big 7.",safety:"Stay in your vehicle. Do not feed or approach elephants.",lang:"Afrikaans and Xhosa widely spoken.",rating:4.8,bestTime:"Year-round",duration:"2+ days",reviews:[{user:"Karen B",text:"More elephant sightings than I've ever seen.",stars:5},{user:"Sipho N",text:"The Big 7 concept is real here.",stars:5}]},
+  {id:16,name:"Valley of Desolation",province:"Eastern Cape",category:"Natural",image:"🗿",lat:-32.2522,lng:24.5328,desc:"Towering dolomite columns above the Karoo near Graaff-Reinet — one of SA's most dramatic natural landscapes.",safety:"Well-marked viewpoints. Do not approach cliff edges after dark.",lang:"Afrikaans and Xhosa dominant.",rating:4.6,bestTime:"Apr–Sep",duration:"2 hours",reviews:[{user:"Elsa V",text:"At sunset this is absolutely otherworldly.",stars:5},{user:"Lungisa M",text:"Graaff-Reinet is a beautifully preserved Karoo gem.",stars:4}]},
+  {id:17,name:"Mapungubwe National Park",province:"Limpopo",category:"Historical",image:"👑",lat:-22.19,lng:29.37,desc:"Once the centre of the largest kingdom in sub-Saharan Africa. The golden rhino symbolises ancient African civilisation.",safety:"Malaria area — take prophylactics.",lang:"Venda and Sotho languages. 'Ndi masiari' is a Venda greeting.",rating:4.5,bestTime:"May–Sep",duration:"2+ days",reviews:[{user:"Karabo M",text:"The hilltop ruins are mystical.",stars:5},{user:"Rene S",text:"Incredible history. Combine with a game drive.",stars:4}]},
+  {id:18,name:"Venda Cultural Villages",province:"Limpopo",category:"Cultural",image:"🎨",lat:-22.9667,lng:30.4667,desc:"The Venda people have one of SA's richest living cultures — wood carvings, pottery and the sacred Python Dance.",safety:"Always ask permission before photographing people.",lang:"Tshivenda is local. 'Ndo livhuwa' is thank you.",rating:4.4,bestTime:"Year-round",duration:"Full day",reviews:[{user:"Azwi M",text:"Venda culture is extraordinary and largely undiscovered.",stars:5},{user:"Rene P",text:"The pottery and wood carvings are world-class.",stars:4}]},
+  {id:19,name:"Blyde River Canyon",province:"Mpumalanga",category:"Natural",image:"🏔️",lat:-24.65,lng:30.8,desc:"One of the world's largest canyons. Home to the Three Rondavels, God's Window and Bourke's Luck Potholes.",safety:"Stay on designated paths near cliff edges.",lang:"Ndebele and Swati spoken here.",rating:4.8,bestTime:"Apr–Sep",duration:"Full day",reviews:[{user:"Sipho N",text:"God's Window — the most beautiful view in South Africa.",stars:5},{user:"Anri V",text:"The potholes are incredible geological formations.",stars:5}]},
+  {id:20,name:"Pilgrim's Rest",province:"Mpumalanga",category:"Historical",image:"⛏️",lat:-24.8997,lng:30.7589,desc:"A preserved Victorian gold-rush village and national monument offering a glimpse into 19th-century mining life.",safety:"Very safe. A quiet, family-friendly heritage town.",lang:"English and Afrikaans widely spoken.",rating:4.2,bestTime:"Year-round",duration:"Half day",reviews:[{user:"Francois D",text:"Like stepping back in time.",stars:4},{user:"Lisa M",text:"Great for a day trip from Kruger.",stars:4}]},
+  {id:21,name:"Pilanesberg National Park",province:"North West",category:"Natural",image:"🦁",lat:-25.25,lng:27.0833,desc:"A Big Five game reserve set in an ancient volcanic crater, just 2 hours from Johannesburg.",safety:"Stay in your vehicle. Follow all park rules.",lang:"Tswana is the language of the North West.",rating:4.6,bestTime:"May–Sep",duration:"Full day",reviews:[{user:"Lebo M",text:"Best Big Five park near Joburg.",stars:5},{user:"Stefan H",text:"We saw all Big Five in one day.",stars:5}]},
+  {id:22,name:"Golden Gate Highlands",province:"Free State",category:"Natural",image:"🌄",lat:-28.5,lng:28.6167,desc:"Named for the brilliant golden and red sandstone cliffs. Home to vultures, baboons and superb hiking.",safety:"Mountain weather is unpredictable. Layers are essential.",lang:"Sotho is dominant. 'Khotso' means peace.",rating:4.5,bestTime:"Mar–Oct",duration:"2+ days",reviews:[{user:"Anele M",text:"The autumn colours against golden cliffs are unreal.",stars:5},{user:"Kobus V",text:"Brilliant for hiking and birding.",stars:4}]},
+  {id:23,name:"Clarens",province:"Free State",category:"Cultural",image:"🎭",lat:-28.5249,lng:28.4307,desc:"A charming sandstone village in the Maluti Mountains known as South Africa's art capital.",safety:"Very safe and pedestrian-friendly.",lang:"Sotho and Afrikaans widely spoken.",rating:4.5,bestTime:"Year-round",duration:"Full day",reviews:[{user:"Riana B",text:"The most beautiful village in South Africa.",stars:5},{user:"Kagiso M",text:"Art galleries are world-class for a small town.",stars:4}]},
+  {id:24,name:"Kimberley Big Hole",province:"Northern Cape",category:"Historical",image:"💎",lat:-28.7408,lng:24.7713,desc:"The largest hand-dug excavation in the world, created during the diamond rush of the 1870s–80s.",safety:"Well-fenced and safe. The museum complex is very walkable.",lang:"Afrikaans and Tswana dominant.",rating:4.3,bestTime:"Year-round",duration:"2–3 hours",reviews:[{user:"Elize B",text:"The sheer scale of the hole is mind-blowing.",stars:4},{user:"Tebogo M",text:"Fascinating diamond history.",stars:4}]},
+  {id:25,name:"Namaqualand Flowers",province:"Northern Cape",category:"Natural",image:"🌼",lat:-29.5667,lng:17.9167,desc:"From August to October the barren semi-desert erupts into millions of wildflowers — one of nature's greatest spectacles.",safety:"Road distances are vast. Fill up on fuel and carry water.",lang:"Afrikaans and Nama widely spoken.",rating:4.8,bestTime:"Aug–Oct",duration:"2+ days",reviews:[{user:"Hettie V",text:"I cried when I saw it for the first time.",stars:5},{user:"Karabo D",text:"Time it right — late August is usually the peak.",stars:5}]},
+  {id:26,name:"Augrabies Falls",province:"Northern Cape",category:"Natural",image:"💧",lat:-28.5957,lng:20.3418,desc:"The Orange River thunders through a spectacular granite gorge — the sixth largest waterfall in the world.",safety:"Stay behind barriers near the falls. Flash floods possible in summer.",lang:"Afrikaans and Nama spoken widely.",rating:4.5,bestTime:"Jun–Sep",duration:"Half day",reviews:[{user:"Deon S",text:"Nothing prepares you for the noise and power of the falls.",stars:5},{user:"Palesa M",text:"The black rhino sightings were a bonus.",stars:4}]},
+];
+
+const PLANGS={
+  "Gauteng":{primary:"Zulu, Sotho, Tswana, English",greeting:"Dumela",greetingLang:"Sotho",fact:"More languages are spoken in Johannesburg than almost any city on Earth."},
+  "Western Cape":{primary:"Afrikaans, Xhosa, English",greeting:"Goeie dag",greetingLang:"Afrikaans",fact:"Cape Town is the most multilingual city in South Africa."},
+  "KwaZulu-Natal":{primary:"Zulu, English",greeting:"Sawubona",greetingLang:"Zulu",fact:"Zulu is spoken by over 12 million South Africans."},
+  "Eastern Cape":{primary:"Xhosa, Afrikaans, English",greeting:"Molo",greetingLang:"Xhosa",fact:"Nelson Mandela and Steve Biko were both born in the Eastern Cape."},
+  "Limpopo":{primary:"Sepedi, Venda, Tsonga",greeting:"Ndi masiari",greetingLang:"Venda",fact:"Limpopo has more official languages than any other province."},
+  "Mpumalanga":{primary:"Swati, Ndebele, Zulu",greeting:"Sawubona",greetingLang:"Ndebele",fact:"Mpumalanga means 'place where the sun rises'."},
+  "North West":{primary:"Tswana, Afrikaans, English",greeting:"Dumela",greetingLang:"Tswana",fact:"Setswana is also the national language of neighbouring Botswana."},
+  "Free State":{primary:"Sotho, Afrikaans, Xhosa",greeting:"Khotso",greetingLang:"Sotho",fact:"Lesotho is an independent country entirely surrounded by the Free State."},
+  "Northern Cape":{primary:"Afrikaans, Tswana, Nama",greeting:"Goeie dag",greetingLang:"Afrikaans",fact:"The Northern Cape is South Africa's largest but least-populated province."},
+};
+
+function Compass({size=36,uid="a"}){
+  const id=`cp_${uid}`;
+  return(
+    <svg width={size} height={size} viewBox="0 0 200 200" style={{flexShrink:0,display:"block"}}>
+      <defs><clipPath id={id}><circle cx="100" cy="100" r="86"/></clipPath></defs>
+      <circle cx="100" cy="100" r="100" fill="#FFB81C"/>
+      <circle cx="100" cy="100" r="94" fill="#fff"/>
+      <circle cx="100" cy="100" r="86" fill="#007A4D"/>
+      <rect x="14" y="14" width="172" height="34" fill="#DE3831" clipPath={`url(#${id})`}/>
+      <rect x="14" y="152" width="172" height="34" fill="#002395" clipPath={`url(#${id})`}/>
+      <rect x="14" y="46" width="172" height="8" fill="#fff" clipPath={`url(#${id})`}/>
+      <rect x="14" y="146" width="172" height="8" fill="#fff" clipPath={`url(#${id})`}/>
+      <polygon points="14,14 76,100 14,186" fill="#1A1A1A" clipPath={`url(#${id})`}/>
+      <polygon points="14,14 84,100 14,186 22,186 88,100 22,14" fill="#FFB81C" clipPath={`url(#${id})`}/>
+      <polygon points="22,14 88,100 22,186 30,186 94,100 30,14" fill="#fff" clipPath={`url(#${id})`}/>
+      <polygon points="30,14 94,100 30,186 38,186 100,100 38,14" fill="#007A4D" clipPath={`url(#${id})`}/>
+      <polygon points="100,28 96,97 104,97" fill="#DE3831"/>
+      <polygon points="100,172 96,103 104,103" fill="#333"/>
+      <polygon points="172,100 103,96 103,104" fill="#fff"/>
+      <polygon points="28,100 97,96 97,104" fill="#fff"/>
+      <circle cx="100" cy="100" r="9" fill="#FFB81C"/>
+      <circle cx="100" cy="100" r="5.5" fill="#1A1A1A"/>
+      <circle cx="100" cy="100" r="2.5" fill="#FFB81C"/>
+      <rect x="99" y="6" width="3" height="9" rx="1" fill="#FFB81C"/>
+      <rect x="6" y="99" width="9" height="3" rx="1" fill="#FFB81C"/>
+      <rect x="185" y="99" width="9" height="3" rx="1" fill="#FFB81C"/>
+      <text x="100" y="22" textAnchor="middle" fontFamily="Inter,Arial,sans-serif" fontSize="13" fontWeight="700" fill="#FFB81C">N</text>
+    </svg>
+  );
+}
+
+function Stars({v}){return <span style={{color:"#C4900A",fontSize:12,fontWeight:700,letterSpacing:1}}>{"★".repeat(Math.round(v))}{"☆".repeat(5-Math.round(v))}<span style={{color:"#CCC",fontSize:11,fontWeight:400,marginLeft:3,letterSpacing:0}}>{v}</span></span>;}
+function Tagline(){return <div style={{display:"flex",alignItems:"center",gap:5,marginTop:3}}><span style={{fontSize:8,fontWeight:800,color:"#DE3831",letterSpacing:"1.5px"}}>DISCOVER</span><span style={{color:"#CCC",fontSize:7}}>·</span><span style={{fontSize:8,fontWeight:800,color:"#007A4D",letterSpacing:"1.5px"}}>EXPLORE</span><span style={{color:"#CCC",fontSize:7}}>·</span><span style={{fontSize:8,fontWeight:800,color:"#002395",letterSpacing:"1.5px"}}>CONNECT</span></div>;}
+
+function MapEmbed({site}){
+  const u=`https://www.openstreetmap.org/export/embed.html?bbox=${site.lng-0.15}%2C${site.lat-0.1}%2C${site.lng+0.15}%2C${site.lat+0.1}&layer=mapnik&marker=${site.lat}%2C${site.lng}`;
+  return(
+    <div style={{padding:"0 16px"}}>
+      <div style={{fontSize:11,fontWeight:800,color:"#888",textTransform:"uppercase",letterSpacing:"0.5px",marginBottom:9,display:"flex",alignItems:"center",gap:5}}><i className="ti ti-map-pin"></i>Location</div>
+      <div style={{borderRadius:13,overflow:"hidden",border:"1px solid #E0D8CC"}}><iframe title="map" src={u} width="100%" height="195" style={{display:"block",border:"none"}} loading="lazy"/></div>
+      <a href={`https://www.openstreetmap.org/?mlat=${site.lat}&mlon=${site.lng}#map=13/${site.lat}/${site.lng}`} target="_blank" rel="noopener noreferrer" style={{fontSize:12,color:"#007A4D",display:"inline-flex",alignItems:"center",gap:5,marginTop:7,textDecoration:"none",fontWeight:700,minHeight:44}}><i className="ti ti-external-link" style={{fontSize:13}}></i>Open in OpenStreetMap</a>
+    </div>
+  );
+}
+
+function BackBtn({onBack}){
+  return <button onClick={onBack} className="tap" style={{width:46,height:46,borderRadius:11,border:"1px solid #E0D8CC",background:"#F5F0E8",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}><i className="ti ti-arrow-left" style={{fontSize:20,color:"#007A4D"}}></i></button>;
+}
+
+function Detail({site,favs,toggleFav,onBack}){
+  const [rv,setRv]=useState(false);
+  const col=PCOLS[site.province]||"#007A4D";
+  const fav=favs.includes(site.id);
+  return(
+    <div className="dpage">
+      <div style={{position:"sticky",top:0,zIndex:20,background:"#fff",borderBottom:"1px solid #E0D8CC",padding:"11px 16px",display:"flex",alignItems:"center",gap:11}}>
+        <BackBtn onBack={onBack}/>
+        <div style={{flex:1,minWidth:0}}><div style={{fontSize:14,fontWeight:800,color:"#1A1A1A",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{site.name}</div><div style={{fontSize:10,color:"#AAA",marginTop:2}}>{site.province} · {site.category}</div></div>
+        <button onClick={()=>toggleFav(site.id)} className="tap" style={{width:46,height:46,borderRadius:11,border:`1px solid ${fav?"#F0C0C0":"#E0D8CC"}`,background:fav?"#FFF0F0":"#F5F0E8",display:"flex",alignItems:"center",justifyContent:"center",fontSize:21,flexShrink:0}}>{fav?"❤️":"🤍"}</button>
+      </div>
+      <div style={{height:5,background:`linear-gradient(to right,${col},${col}88)`}}/>
+      <div style={{background:"#fff",padding:"18px 16px 15px",borderBottom:"1px solid #E8E0D4"}}>
+        <div style={{display:"flex",gap:13,alignItems:"flex-start"}}>
+          <div style={{width:72,height:72,background:"#F0EBE0",borderRadius:15,display:"flex",alignItems:"center",justifyContent:"center",fontSize:36,flexShrink:0,border:"1px solid #E0D8CC"}}>{site.image}</div>
+          <div style={{flex:1}}><div style={{fontSize:19,fontWeight:800,color:"#1A1A1A",lineHeight:1.2,marginBottom:7,letterSpacing:"-0.3px"}}>{site.name}</div><Stars v={site.rating}/><div style={{display:"flex",flexWrap:"wrap",gap:5,marginTop:7}}><span style={{fontSize:10,borderRadius:6,padding:"3px 9px",fontWeight:700,background:`${col}18`,color:col,border:`1px solid ${col}40`}}>{site.province}</span><span style={{fontSize:10,borderRadius:6,padding:"3px 9px",fontWeight:700,background:"#F0EBE0",color:"#888",border:"1px solid #E0D8CC"}}>{site.category}</span></div></div>
+        </div>
+        <div style={{display:"flex",gap:7,marginTop:13}}>{[["🗓","Best time",site.bestTime],["⏱","Duration",site.duration],["💬","Reviews",`${site.reviews.length} reviews`]].map(([ico,lbl,val])=>(<div key={lbl} style={{flex:1,background:"#F5F0E8",border:"1px solid #E0D8CC",borderRadius:11,padding:"9px 5px",textAlign:"center"}}><div style={{fontSize:15,marginBottom:2}}>{ico}</div><div style={{fontSize:8,color:"#BBB",textTransform:"uppercase",letterSpacing:"0.4px",fontWeight:700}}>{lbl}</div><div style={{fontSize:10,fontWeight:700,color:"#1A1A1A",marginTop:2,lineHeight:1.3}}>{val}</div></div>))}</div>
+      </div>
+      <div style={{background:"#fff",padding:"13px 16px",borderBottom:"1px solid #E8E0D4",fontSize:13,color:"#444",lineHeight:1.8}}>{site.desc}</div>
+      <div style={{padding:"11px 16px",display:"flex",flexDirection:"column",gap:8}}>
+        <div style={{background:"#FFFBEE",border:"1px solid #EDD870",borderRadius:12,padding:"12px 14px"}}><div style={{fontSize:11,fontWeight:800,color:"#8A6000",textTransform:"uppercase",letterSpacing:"0.4px",display:"flex",alignItems:"center",gap:5,marginBottom:5}}><i className="ti ti-shield-check" style={{fontSize:13}}></i>Safety tips</div><div style={{fontSize:12,color:"#705000",lineHeight:1.7}}>{site.safety}</div></div>
+        <div style={{background:"#EDF7F2",border:"1px solid #B8D8C8",borderRadius:12,padding:"12px 14px"}}><div style={{fontSize:11,fontWeight:800,color:"#005038",textTransform:"uppercase",letterSpacing:"0.4px",display:"flex",alignItems:"center",gap:5,marginBottom:5}}><i className="ti ti-language" style={{fontSize:13}}></i>Languages</div><div style={{fontSize:12,color:"#2A6648",lineHeight:1.7}}>{site.lang}</div></div>
+      </div>
+      <div style={{paddingBottom:11}}><MapEmbed site={site}/></div>
+      <div style={{padding:"0 16px"}}>
+        <button onClick={()=>setRv(!rv)} className="tap" style={{width:"100%",background:"#F5F0E8",border:"1px solid #E0D8CC",borderRadius:12,padding:"13px 14px",color:"#444",fontSize:13,fontWeight:700,display:"flex",justifyContent:"space-between",alignItems:"center",minHeight:50,marginBottom:8}}><span>Visitor reviews ({site.reviews.length})</span><i className={`ti ti-chevron-${rv?"up":"down"}`} style={{fontSize:14}}></i></button>
+        {rv&&site.reviews.map((r,i)=>(
+          <div key={i} style={{background:"#fff",border:"1px solid #E0D8CC",borderRadius:12,padding:"12px 14px",marginBottom:7}}>
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:5}}>
+              <div style={{display:"flex",alignItems:"center",gap:8}}><div style={{width:28,height:28,borderRadius:"50%",background:col,display:"flex",alignItems:"center",justifyContent:"center",fontSize:12,color:"#fff",fontWeight:800}}>{r.user[0]}</div><span style={{fontSize:13,fontWeight:700,color:"#1A1A1A"}}>{r.user}</span></div>
+              <span style={{color:"#C4900A",fontSize:12}}>{"★".repeat(r.stars)}</span>
+            </div>
+            <div style={{fontSize:12,color:"#666",lineHeight:1.65}}>{r.text}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function MapTab({onSite}){
+  return(
+    <div className="page">
+      <div className="shdr"><Compass size={30} uid="map"/><span style={{fontSize:15,fontWeight:800,color:"#1A1A1A"}}>SA Heritage Map</span></div>
+      <div style={{padding:"12px 16px 0"}}>
+        <div style={{borderRadius:13,overflow:"hidden",border:"1px solid #E0D8CC",marginBottom:11}}>
+          <iframe title="SA Map" src="https://www.openstreetmap.org/export/embed.html?bbox=16.3%2C-35.0%2C33.0%2C-22.0&layer=mapnik" width="100%" height="260" style={{display:"block",border:"none"}} loading="lazy"/>
+        </div>
+        <a href="https://www.openstreetmap.org/#map=6/-29.0/25.0" target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",gap:5,fontSize:12,color:"#007A4D",fontWeight:700,textDecoration:"none",marginBottom:14,minHeight:44}}><i className="ti ti-external-link" style={{fontSize:13}}></i>Open full map</a>
+        <div style={{fontSize:11,fontWeight:800,color:"#888",textTransform:"uppercase",letterSpacing:"0.5px",marginBottom:10}}>All 26 sites by province</div>
+        {PROVINCES.map(p=>{
+          const col=PCOLS[p]||"#007A4D";
+          const sites=SITES.filter(s=>s.province===p);
+          return(
+            <div key={p} style={{marginBottom:13}}>
+              <div style={{display:"flex",alignItems:"center",gap:7,marginBottom:6}}><div style={{width:8,height:8,borderRadius:"50%",background:col}}/><span style={{fontSize:13,fontWeight:800,color:col}}>{p}</span><span style={{fontSize:11,color:"#AAA"}}>({sites.length})</span></div>
+              {sites.map(s=>(
+                <button key={s.id} onClick={()=>onSite(s)} className="tap" style={{width:"100%",display:"flex",alignItems:"center",gap:10,background:"#fff",border:`1px solid ${col}30`,borderRadius:11,padding:"10px 13px",marginBottom:6,textAlign:"left",minHeight:48,cursor:"pointer"}}>
+                  <span style={{fontSize:18,flexShrink:0}}>{s.image}</span>
+                  <div style={{flex:1,minWidth:0}}><div style={{fontSize:13,fontWeight:700,color:"#1A1A1A",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{s.name}</div><div style={{fontSize:10,color:"#AAA",marginTop:1}}>{s.category} · ★ {s.rating}</div></div>
+                  <i className="ti ti-map-pin" style={{fontSize:14,color:col,flexShrink:0}}></i>
+                </button>
+              ))}
+            </div>
+          );
+        })}
+        <div style={{height:8}}/>
+      </div>
+    </div>
+  );
+}
+
+function SurveyTab(){
+  return(
+    <div className="page">
+      <div className="shdr"><span style={{fontSize:22}}>📋</span><span style={{fontSize:15,fontWeight:800,color:"#1A1A1A"}}>Evaluation Survey</span></div>
+      <div style={{padding:"12px 16px"}}>
+        <div style={{background:"#fff",border:"1px solid #E0D8CC",borderRadius:16,padding:"20px",textAlign:"center",marginBottom:11}}>
+          <div style={{fontSize:44,marginBottom:11}}>📋</div>
+          <div style={{fontSize:16,fontWeight:800,color:"#1A1A1A",marginBottom:7,letterSpacing:"-0.3px"}}>Heritage SA App<br/>Evaluation Survey</div>
+          <div style={{fontSize:13,color:"#666",lineHeight:1.7,marginBottom:6}}>This survey forms part of a Master's research study evaluating the Heritage South Africa mobile application prototype.</div>
+          <div style={{display:"inline-flex",alignItems:"center",gap:6,background:"#EDF7F2",border:"1px solid #B0D8C6",borderRadius:20,padding:"5px 13px",fontSize:12,color:"#005C38",fontWeight:700,marginBottom:16}}>⏱ Takes 5–7 minutes</div>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSd6WWtPRz22s8K100KXtHnoIOK9-GVEY_qh0fyy46sPiEgxKg/viewform" target="_blank" rel="noopener noreferrer"
+            style={{display:"flex",alignItems:"center",justifyContent:"center",gap:8,background:"#007A4D",color:"#fff",borderRadius:13,padding:"15px",fontSize:15,fontWeight:800,textDecoration:"none",minHeight:52,marginBottom:10}}>
+            📋 Open Evaluation Survey
+          </a>
+          <div style={{fontSize:11,color:"#AAA",lineHeight:1.6}}>Opens in your browser. Voluntary and anonymous.</div>
+        </div>
+        <div style={{background:"#fff",border:"1px solid #E0D8CC",borderRadius:14,padding:"15px",marginBottom:11}}>
+          <div style={{fontSize:11,fontWeight:800,color:"#888",textTransform:"uppercase",letterSpacing:"0.5px",marginBottom:11}}>Survey covers</div>
+          {[["👤","Participant info","Age, gender, travel habits"],["✨","First impression","Visual appeal and professionalism"],["🧭","Navigation","Ease of use and menus"],["🏛️","Heritage info","Accuracy and usefulness"],["🛡️","Safety info","Practical safety guidance"],["📍","Location","Maps and recommendations"],["📝","Content quality","Organisation and loading"],["🎯","Ease of use","Learning curve and effort"]].map(([ico,t,s])=>(
+            <div key={t} style={{display:"flex",alignItems:"center",gap:11,paddingBottom:9,marginBottom:9,borderBottom:"1px solid #F5F0E8"}}>
+              <div style={{width:34,height:34,borderRadius:9,background:"#F5F0E8",display:"flex",alignItems:"center",justifyContent:"center",fontSize:16,flexShrink:0}}>{ico}</div>
+              <div><div style={{fontSize:13,fontWeight:700,color:"#1A1A1A"}}>{t}</div><div style={{fontSize:11,color:"#AAA",marginTop:1}}>{s}</div></div>
+            </div>
+          ))}
+        </div>
+        <div style={{background:"#EDF7F2",border:"1px solid #B8D8C8",borderRadius:14,padding:"14px 15px",marginBottom:11}}>
+          <div style={{fontSize:11,fontWeight:800,color:"#005038",textTransform:"uppercase",letterSpacing:"0.5px",marginBottom:7}}>Researcher</div>
+          <div style={{fontSize:13,color:"#2A6648",lineHeight:1.7}}><strong>Lovely Timana</strong><br/>Africa Nazarene University<br/>Master's Dissertation Study</div>
+        </div>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSd6WWtPRz22s8K100KXtHnoIOK9-GVEY_qh0fyy46sPiEgxKg/viewform" target="_blank" rel="noopener noreferrer"
+          style={{display:"flex",alignItems:"center",justifyContent:"center",gap:8,background:"#007A4D",color:"#fff",borderRadius:13,padding:"15px",fontSize:15,fontWeight:800,textDecoration:"none",minHeight:52,marginBottom:8}}>
+          📋 Open Evaluation Survey
+        </a>
+        <div style={{height:8}}/>
+      </div>
+    </div>
+  );
+}
+
+function AboutTab(){
+  return(
+    <div className="page">
+      <div style={{background:"#fff",padding:"20px 16px 16px",borderBottom:"1px solid #E0D8CC",textAlign:"center"}}>
+        <Compass size={76} uid="about"/>
+        <div style={{fontSize:19,fontWeight:800,color:"#1A1A1A",marginTop:11,letterSpacing:"-0.3px"}}>My Heritage <span style={{color:"#007A4D"}}>Guide SA</span></div>
+        <div style={{display:"flex",justifyContent:"center",alignItems:"center",gap:5,marginTop:5}}><span style={{fontSize:9,fontWeight:800,color:"#DE3831",letterSpacing:"1.5px"}}>DISCOVER</span><span style={{color:"#CCC",fontSize:8}}>·</span><span style={{fontSize:9,fontWeight:800,color:"#007A4D",letterSpacing:"1.5px"}}>EXPLORE</span><span style={{color:"#CCC",fontSize:8}}>·</span><span style={{fontSize:9,fontWeight:800,color:"#002395",letterSpacing:"1.5px"}}>CONNECT</span></div>
+        <div style={{display:"flex",justifyContent:"center",gap:6,marginTop:10}}><span style={{fontSize:11,background:"#EDF7F2",color:"#005C38",border:"1px solid #B0D8C6",borderRadius:20,padding:"4px 11px",fontWeight:700}}>🎓 Research Prototype</span><span style={{fontSize:11,background:"#FFF8E8",color:"#7A5500",border:"1px solid #EDD870",borderRadius:20,padding:"4px 11px",fontWeight:700}}>v1.0</span></div>
+      </div>
+      <div style={{padding:"13px 16px",display:"flex",flexDirection:"column",gap:9}}>
+        <div style={{background:"#fff",border:"1px solid #E0D8CC",borderRadius:14,padding:"14px"}}>
+          <div style={{fontSize:11,fontWeight:800,color:"#888",textTransform:"uppercase",letterSpacing:"0.5px",marginBottom:9}}>About this app</div>
+          <div style={{fontSize:13,color:"#555",lineHeight:1.75}}>My Heritage Guide SA is a prototype mobile application designed to help users discover South Africa's rich cultural, historical, and natural heritage across all nine provinces. It provides information on heritage sites, provincial languages, and travel safety guidance.</div>
+        </div>
+        <div style={{background:"#fff",border:"1px solid #E0D8CC",borderRadius:14,padding:"14px"}}>
+          <div style={{fontSize:11,fontWeight:800,color:"#888",textTransform:"uppercase",letterSpacing:"0.5px",marginBottom:9}}>Research study</div>
+          <div style={{fontSize:13,color:"#555",lineHeight:1.75}}><strong>Researcher:</strong> Lovely Timana<br/><strong>Institution:</strong> Africa Nazarene University<br/><strong>Study type:</strong> Master's dissertation prototype evaluation</div>
+        </div>
+        <div style={{background:"#fff",border:"1px solid #E0D8CC",borderRadius:14,padding:"14px"}}>
+          <div style={{fontSize:11,fontWeight:800,color:"#888",textTransform:"uppercase",letterSpacing:"0.5px",marginBottom:9}}>What's inside</div>
+          {[["🏛️","26 heritage sites","Across all 9 provinces"],["🗺️","Interactive maps","OpenStreetMap for every site"],["🌍","9 provinces","Full provincial language guides"],["🛡️","Safety tips","For every heritage site"],["❤️","Save sites","Build your personal list"]].map(([ico,t,s])=>(
+            <div key={t} style={{display:"flex",alignItems:"center",gap:11,paddingBottom:9,marginBottom:9,borderBottom:"1px solid #F5F0E8"}}>
+              <div style={{width:36,height:36,borderRadius:9,background:"#F5F0E8",display:"flex",alignItems:"center",justifyContent:"center",fontSize:17,flexShrink:0}}>{ico}</div>
+              <div><div style={{fontSize:13,fontWeight:700,color:"#1A1A1A"}}>{t}</div><div style={{fontSize:11,color:"#AAA",marginTop:1}}>{s}</div></div>
+            </div>
+          ))}
+        </div>
+        <div style={{background:"#EDF7F2",border:"1px solid #B8D8C8",borderRadius:14,padding:"14px"}}>
+          <div style={{fontSize:11,fontWeight:800,color:"#005038",textTransform:"uppercase",letterSpacing:"0.5px",marginBottom:9}}>Contact the researcher</div>
+          <a href="mailto:ltimana62925@anu.ac.ke" style={{display:"flex",alignItems:"center",gap:10,textDecoration:"none",marginBottom:11,minHeight:44}}>
+            <div style={{width:36,height:36,borderRadius:9,background:"#007A4D",display:"flex",alignItems:"center",justifyContent:"center",fontSize:17,flexShrink:0}}>📧</div>
+            <div><div style={{fontSize:13,fontWeight:700,color:"#1A1A1A"}}>Email</div><div style={{fontSize:12,color:"#007A4D"}}>ltimana62925@anu.ac.ke</div></div>
+          </a>
+          <a href="https://wa.me/270788019981" target="_blank" rel="noopener noreferrer" style={{display:"flex",alignItems:"center",gap:10,textDecoration:"none",minHeight:44}}>
+            <div style={{width:36,height:36,borderRadius:9,background:"#25D366",display:"flex",alignItems:"center",justifyContent:"center",fontSize:17,flexShrink:0}}>💬</div>
+            <div><div style={{fontSize:13,fontWeight:700,color:"#1A1A1A"}}>WhatsApp</div><div style={{fontSize:12,color:"#25D366"}}>+27 078 801 9981</div></div>
+          </a>
+        </div>
+        <div style={{background:"#FFF8E8",border:"1px solid #EDD870",borderRadius:13,padding:"12px 14px",display:"flex",gap:8}}>
+          <span style={{fontSize:17,flexShrink:0}}>⚠️</span>
+          <div style={{fontSize:12,color:"#7A5500",lineHeight:1.65}}><strong>Prototype notice:</strong> This app is developed exclusively for academic research. It is not a final product and not intended for commercial use.</div>
+        </div>
+        <div style={{textAlign:"center",padding:"6px 0 4px"}}>
+          <div style={{fontSize:11,color:"#CCC"}}>© 2025 Lovely Timana · Africa Nazarene University</div>
+        </div>
+        <div style={{height:6}}/>
+      </div>
+    </div>
+  );
+}
+
+function App(){
+  const [tab,setTab]=useState("home");
+  const [prevTab,setPrevTab]=useState("home");
+  const [search,setSearch]=useState("");
+  const [fP,setFP]=useState("All");
+  const [fC,setFC]=useState("All");
+  const [sort,setSort]=useState("rating");
+  const [ss,setSS]=useState(null);
+  const [sp,setSP]=useState(null);
+  const [favs,setFavs]=useState([]);
+
+  const toggleFav=id=>setFavs(f=>f.includes(id)?f.filter(x=>x!==id):[...f,id]);
+  const openSite=s=>{setPrevTab(tab);setSS(s);};
+  const goTab=t=>{setSS(null);setSP(null);setTab(t);};
+
+  const filtered=SITES.filter(s=>{
+    const q=search.toLowerCase();
+    return(s.name.toLowerCase().includes(q)||s.desc.toLowerCase().includes(q)||s.province.toLowerCase().includes(q))
+      &&(fP==="All"||s.province===fP)&&(fC==="All"||s.category===fC);
+  }).sort((a,b)=>sort==="rating"?b.rating-a.rating:sort==="name"?a.name.localeCompare(b.name):(favs.includes(b.id)?1:0)-(favs.includes(a.id)?1:0));
+
+  const featured=SITES.filter(s=>s.rating>=4.7).sort((a,b)=>b.rating-a.rating).slice(0,6);
+  const navs=[
+    {id:"home",icon:"ti-home",label:"Home"},
+    {id:"explore",icon:"ti-compass",label:"Explore"},
+    {id:"provinces",icon:"ti-map",label:"Provinces"},
+    {id:"mapview",icon:"ti-map-pin",label:"Map"},
+    {id:"survey",icon:"ti-clipboard-list",label:"Survey"},
+    {id:"about",icon:"ti-info-circle",label:"About"},
+  ];
+
+  const Card=({s})=>{
+    const c=PCOLS[s.province]||"#007A4D";
+    return(
+      <div className="fc tap" onClick={()=>openSite(s)}>
+        <div style={{height:4,background:c}}/>
+        <div style={{padding:"11px 12px"}}>
+          <div style={{fontSize:26,marginBottom:6}}>{s.image}</div>
+          <div style={{fontSize:12,fontWeight:700,color:"#1A1A1A",marginBottom:4,lineHeight:1.3}}>{s.name}</div>
+          <div style={{fontSize:9,borderRadius:5,padding:"2px 7px",fontWeight:700,display:"inline-block",marginBottom:4,background:`${c}18`,color:c,border:`1px solid ${c}35`}}>{s.province}</div>
+          <div style={{fontSize:11,color:"#C4900A",fontWeight:700}}>★ {s.rating}</div>
+        </div>
+      </div>
+    );
+  };
+
+  const Row=({s,col})=>{
+    const c=col||PCOLS[s.province]||"#007A4D";
+    return(
+      <div className="sr tap" onClick={()=>openSite(s)}>
+        <div style={{width:4,background:c,flexShrink:0}}/>
+        <div style={{padding:"12px",display:"flex",gap:10,flex:1,minWidth:0}}>
+          <div style={{fontSize:22,width:46,height:46,background:"#F0EBE0",borderRadius:11,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{s.image}</div>
+          <div style={{flex:1,minWidth:0}}>
+            <div style={{fontSize:13,fontWeight:800,color:"#1A1A1A",marginBottom:2,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{s.name}{favs.includes(s.id)&&<span style={{color:"#E84545",marginLeft:4}}>❤️</span>}</div>
+            <div style={{fontSize:11,color:"#777",lineHeight:1.45,marginBottom:5,display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{s.desc}</div>
+            <div style={{display:"flex",gap:4,flexWrap:"wrap",alignItems:"center"}}>
+              <span style={{fontSize:9,borderRadius:5,padding:"2px 7px",fontWeight:700,background:`${c}15`,color:c,border:`1px solid ${c}30`}}>{s.province}</span>
+              <span style={{fontSize:9,borderRadius:5,padding:"2px 7px",fontWeight:700,background:"#F0EBE0",color:"#888",border:"1px solid #E0D8CC"}}>{s.category}</span>
+              <span style={{fontSize:11,color:"#C4900A",fontWeight:700}}>★ {s.rating}</span>
+              <span style={{fontSize:9,color:"#AAA",display:"flex",alignItems:"center",gap:2}}><i className="ti ti-clock" style={{fontSize:9}}></i>{s.duration}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  return(
+    <div className="shell">
+      <div className="app-stripe"><div className="s1"/><div className="s2"/><div className="s3"/><div className="s4"/><div className="s5"/></div>
+      <div className="body">
+
+        {ss?(
+          <Detail site={ss} favs={favs} toggleFav={toggleFav} onBack={()=>setSS(null)}/>
+        ):(
+        <>
+          {tab==="home"&&(
+            <div className="page">
+              <div style={{background:"#fff",padding:"13px 16px 11px",borderBottom:"1px solid #E0D8CC",display:"flex",alignItems:"center",gap:11}}>
+                <Compass size={34} uid="home"/>
+                <div><div style={{fontSize:15,fontWeight:800,color:"#1A1A1A",letterSpacing:"-0.3px",lineHeight:1.1}}>My Heritage <span style={{color:"#007A4D"}}>Guide SA</span></div><Tagline/></div>
+              </div>
+              <div style={{display:"flex",height:4}}><div style={{flex:2,background:"#DE3831"}}/><div style={{flex:1,background:"#FFB81C"}}/><div style={{flex:2,background:"#007A4D"}}/></div>
+              <div className="sec-hdr"><span className="sec-t">Top-rated sites</span><button className="sec-a tap" onClick={()=>goTab("explore")}>See all →</button></div>
+              <div className="hscroll">{featured.map(s=><Card key={s.id} s={s}/>)}</div>
+              {favs.length>0&&(<><div className="sec-hdr"><span className="sec-t">❤️ Saved sites</span><button className="sec-a tap" onClick={()=>goTab("explore")}>View all →</button></div><div className="hscroll">{SITES.filter(s=>favs.includes(s.id)).map(s=><Card key={s.id} s={s}/>)}</div></>)}
+              <div className="sec-hdr"><span className="sec-t">Browse provinces</span><button className="sec-a tap" onClick={()=>goTab("provinces")}>All 9 →</button></div>
+              <div className="pgrid">{PROVINCES.map(p=>{const c=PCOLS[p]||"#007A4D";const cnt=SITES.filter(s=>s.province===p).length;const info=PLANGS[p]||{};return(<div key={p} className="pc tap" onClick={()=>{setSP(p);goTab("provinces");}}><div style={{height:4,background:c}}/><div style={{padding:"11px 12px"}}><div style={{fontSize:21,marginBottom:4}}>{PEMO[p]}</div><div style={{fontSize:12,fontWeight:800,color:"#1A1A1A"}}>{p}</div><div style={{fontSize:9,color:"#AAA",marginTop:2}}>{cnt} sites</div>{info.greeting&&<div style={{fontSize:9,color:"#fff",borderRadius:5,padding:"2px 7px",display:"inline-block",marginTop:6,fontWeight:700,background:c}}>{info.greeting}</div>}</div></div>);})}</div>
+              <div style={{height:22}}/>
+            </div>
+          )}
+
+          {tab==="explore"&&(
+            <div className="page">
+              <div className="shdr"><Compass size={30} uid="exp"/><span style={{fontSize:15,fontWeight:800,color:"#1A1A1A"}}>Explore Heritage Sites</span></div>
+              <div style={{padding:"10px 16px 0"}}><div className="search-wrap"><i className="ti ti-search sico"></i><input className="sinput" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search sites, provinces…"/></div></div>
+              <div style={{paddingTop:8}}>
+                <div style={{padding:"0 16px 5px",fontSize:10,color:"#AAA",fontWeight:800,textTransform:"uppercase",letterSpacing:"0.5px"}}>Type</div>
+                <div className="chips">{[["All","#007A4D"],["Historical","#C0392B"],["Cultural","#C4900A"],["Natural","#1A3A7C"]].map(([c,clr])=>(<button key={c} className={`chip tap${fC===c?" on":""}`} onClick={()=>setFC(c)} style={fC===c?{background:clr,borderColor:clr}:{}}>{c}</button>))}</div>
+                <div style={{padding:"0 16px 5px",fontSize:10,color:"#AAA",fontWeight:800,textTransform:"uppercase",letterSpacing:"0.5px"}}>Province</div>
+                <div className="chips"><button className={`chip tap${fP==="All"?" on":""}`} onClick={()=>setFP("All")}>All</button>{PROVINCES.map(p=><button key={p} className={`chip tap${fP===p?" on":""}`} onClick={()=>setFP(fP===p?"All":p)}>{p}</button>)}</div>
+                <div className="sortrow"><span style={{fontSize:10,color:"#AAA",fontWeight:800,textTransform:"uppercase",letterSpacing:"0.4px",flexShrink:0}}>Sort</span>{[["rating","★ Rating"],["name","A–Z"],["favs","❤️ Saved"]].map(([v,l])=>(<button key={v} className={`sortbtn tap${sort===v?" on":""}`} onClick={()=>setSort(v)}>{l}</button>))}</div>
+                <div style={{fontSize:11,color:"#B0A898",padding:"0 16px 8px",textTransform:"uppercase",letterSpacing:"0.5px",fontWeight:700}}>{filtered.length} site{filtered.length!==1?"s":""} found</div>
+                {filtered.length===0?(<div style={{textAlign:"center",padding:"50px 28px"}}><div style={{fontSize:40,marginBottom:10}}>🔍</div><div style={{fontSize:15,fontWeight:700,color:"#BBB",marginBottom:4}}>No sites found</div><div style={{fontSize:12,color:"#CCC"}}>Try adjusting your filters</div></div>):(<div style={{padding:"0 16px",display:"flex",flexDirection:"column",gap:8}}>{filtered.map(s=><Row key={s.id} s={s}/>)}<div style={{height:8}}/></div>)}
+              </div>
+            </div>
+          )}
+
+          {tab==="provinces"&&(
+            sp?(()=>{
+              const info=PLANGS[sp]||{};const col=PCOLS[sp]||"#007A4D";const sites=SITES.filter(s=>s.province===sp);
+              return(
+                <div className="page">
+                  <div className="shdr"><BackBtn onBack={()=>setSP(null)}/><div style={{width:42,height:42,background:col,borderRadius:11,display:"flex",alignItems:"center",justifyContent:"center",fontSize:20,flexShrink:0}}>{PEMO[sp]}</div><div><div style={{fontSize:14,fontWeight:800,color:"#1A1A1A",letterSpacing:"-0.3px"}}>{sp}</div><div style={{fontSize:10,color:"#AAA",fontWeight:600,textTransform:"uppercase",letterSpacing:"0.4px"}}>{sites.length} heritage sites</div></div></div>
+                  <div style={{height:4,background:`linear-gradient(to right,${col},${col}55,#E8E0D0)`}}/>
+                  <div style={{background:"#fff",border:"1px solid #E0D8CC",borderRadius:14,padding:"14px",margin:"12px 16px"}}>
+                    <div style={{fontSize:10,color:"#AAA",textTransform:"uppercase",letterSpacing:"0.5px",fontWeight:800,marginBottom:6}}>Languages of {sp}</div>
+                    <div style={{fontSize:27,fontWeight:800,color:"#1A1A1A",letterSpacing:"-0.5px"}}>{info.greeting}</div>
+                    <div style={{fontSize:10,color:"#888",marginBottom:8}}>in {info.greetingLang}</div>
+                    <div style={{fontSize:12,color:"#555",marginBottom:8}}>Spoken: {info.primary}</div>
+                    <div style={{fontSize:11,color:"#888",borderTop:"1px solid #EEE",paddingTop:9,lineHeight:1.7}}>{info.fact}</div>
+                  </div>
+                  <div style={{padding:"0 16px",display:"flex",flexDirection:"column",gap:8}}>{sites.map(s=><Row key={s.id} s={s} col={col}/>)}<div style={{height:8}}/></div>
+                </div>
+              );
+            })():(
+              <div className="page">
+                <div className="shdr"><Compass size={30} uid="prov"/><span style={{fontSize:15,fontWeight:800,color:"#1A1A1A"}}>All 9 Provinces</span></div>
+                <div style={{padding:"12px 16px",display:"grid",gridTemplateColumns:"1fr 1fr",gap:9}}>{PROVINCES.map(p=>{const c=PCOLS[p]||"#007A4D";const cnt=SITES.filter(s=>s.province===p).length;const info=PLANGS[p]||{};return(<div key={p} className="pc tap" onClick={()=>setSP(p)}><div style={{height:4,background:c}}/><div style={{padding:"11px 12px"}}><div style={{fontSize:21,marginBottom:4}}>{PEMO[p]}</div><div style={{fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{p}</div><div style={{fontSize:10,color:"#AAA",marginTop:2}}>{cnt} sites</div>{info.greeting&&<div style={{fontSize:9,color:"#fff",borderRadius:5,padding:"2px 7px",display:"inline-block",marginTop:7,fontWeight:700,background:c}}>{info.greeting}</div>}</div></div>);})}</div>
+              </div>
+            )
+          )}
+
+          {tab==="mapview"&&<MapTab onSite={openSite}/>}
+          {tab==="survey"&&<SurveyTab/>}
+          {tab==="about"&&<AboutTab/>}
+        </>
+        )}
+
+        <nav className="bnav">
+          {navs.map(t=>(
+            <button key={t.id} className={`nb tap${!ss&&tab===t.id?" on":""}`} onClick={()=>goTab(t.id)}>
+              <i className={`ti ${t.icon}`}></i>
+              <span>{t.label}</span>
+              <div className="nbdot"/>
+            </button>
+          ))}
+        </nav>
+      </div>
+    </div>
+  );
+}
+
+// Mount immediately on page load — app is hidden until consent is given
+ReactDOM.createRoot(document.getElementById("app-screen")).render(<App/>);
+
+</script>
+</body>
+</html>
